@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "description": "页岩气开采多层地质模型配置",
+  "domain": {
+    "x_min": 0.0,
+    "x_max": 100.0,
+    "y_min": 0.0,
+    "y_max": 100.0
+  },
+  "layers": [
+    {
+      "id": 0,
+      "name": "盖层",
+      "type": "cap_rock",
+      "y_min": 80.0,
+      "y_max": 100.0,
+      "properties": {
+        "young_modulus": 45.0e9,
+        "poisson_ratio": 0.22,
+        "density": 2700.0,
+        "tensile_strength": 8.0e6,
+        "fracture_toughness": 2.5e6,
+        "permeability": 1.0e-18,
+        "porosity": 0.05,
+        "fluid_viscosity": 1.0e-3
+      },
+      "interface_properties": {
+        "penetration_resistance": 0.8,
+        "reflection_coefficient": 0.3,
+        "shear_strength": 10.0e6
+      }
+    },
+    {
+      "id": 1,
+      "name": "上层页岩气层",
+      "type": "reservoir",
+      "y_min": 60.0,
+      "y_max": 80.0,
+      "properties": {
+        "young_modulus": 30.0e9,
+        "poisson_ratio": 0.25,
+        "density": 2600.0,
+        "tensile_strength": 5.0e6,
+        "fracture_toughness": 1.5e6,
+        "permeability": 1.0e-15,
+        "porosity": 0.1,
+        "fluid_viscosity": 1.0e-3
+      },
+      "interface_properties": {
+        "penetration_resistance": 0.3,
+        "reflection_coefficient": 0.1,
+        "shear_strength": 5.0e6
+      }
+    },
+    {
+      "id": 2,
+      "name": "中间隔层",
+      "type": "barrier",
+      "y_min": 45.0,
+      "y_max": 60.0,
+      "properties": {
+        "young_modulus": 50.0e9,
+        "poisson_ratio": 0.20,
+        "density": 2800.0,
+        "tensile_strength": 12.0e6,
+        "fracture_toughness": 3.0e6,
+        "permeability": 1.0e-19,
+        "porosity": 0.02,
+        "fluid_viscosity": 1.0e-3
+      },
+      "interface_properties": {
+        "penetration_resistance": 0.9,
+        "reflection_coefficient": 0.5,
+        "shear_strength": 15.0e6
+      }
+    },
+    {
+      "id": 3,
+      "name": "下层页岩气层",
+      "type": "reservoir",
+      "y_min": 25.0,
+      "y_max": 45.0,
+      "properties": {
+        "young_modulus": 28.0e9,
+        "poisson_ratio": 0.26,
+        "density": 2580.0,
+        "tensile_strength": 4.5e6,
+        "fracture_toughness": 1.4e6,
+        "permeability": 1.2e-15,
+        "porosity": 0.11,
+        "fluid_viscosity": 1.0e-3
+      },
+      "interface_properties": {
+        "penetration_resistance": 0.35,
+        "reflection_coefficient": 0.12,
+        "shear_strength": 4.8e6
+      }
+    },
+    {
+      "id": 4,
+      "name": "底层",
+      "type": "base",
+      "y_min": 0.0,
+      "y_max": 25.0,
+      "properties": {
+        "young_modulus": 55.0e9,
+        "poisson_ratio": 0.18,
+        "density": 2900.0,
+        "tensile_strength": 15.0e6,
+        "fracture_toughness": 3.5e6,
+        "permeability": 1.0e-20,
+        "porosity": 0.01,
+        "fluid_viscosity": 1.0e-3
+      },
+      "interface_properties": {
+        "penetration_resistance": 0.95,
+        "reflection_coefficient": 0.6,
+        "shear_strength": 20.0e6
+      }
+    }
+  ],
+  "faults": [
+    {
+      "id": 0,
+      "name": "主断层F1",
+      "type": "normal",
+      "x1": 20.0,
+      "y1": 30.0,
+      "x2": 80.0,
+      "y2": 70.0,
+      "strike": 45.0,
+      "dip": 60.0,
+      "properties": {
+        "friction_coefficient": 0.6,
+        "cohesion": 2.0e6,
+        "permeability_multiplier": 100.0,
+        "is_permeable": true
+      }
+    },
+    {
+      "id": 1,
+      "name": "次生断层F2",
+      "type": "strike_slip",
+      "x1": 35.0,
+      "y1": 15.0,
+      "x2": 65.0,
+      "y2": 50.0,
+      "strike": 30.0,
+      "dip": 75.0,
+      "properties": {
+        "friction_coefficient": 0.7,
+        "cohesion": 3.0e6,
+        "permeability_multiplier": 50.0,
+        "is_permeable": false
+      }
+    }
+  ],
+  "injection_wells": [
+    {
+      "id": 0,
+      "name": "注水井I1",
+      "x": 50.0,
+      "y": 50.0,
+      "target_layer_id": 1,
+      "rate": 0.01
+    }
+  ]
+}
